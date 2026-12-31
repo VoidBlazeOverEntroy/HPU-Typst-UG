@@ -211,7 +211,7 @@ typst compile proposal.typ
 typst compile midterm.typ
 ```
 
-若已安装 Python 3.11 或更高版本，运行 `python scripts/build.py` 可以一次生成三份 PDF，输出到 `build/`。提交前按附录中的清单再检查一遍。
+若要更新发行包里的论文预览，运行 `typst compile main.typ build/main.pdf`。提交前按附录中的清单再检查一遍。
 
 // 4. 文后内容。书目路径相对于 main.typ，标题由 back-section 统一生成。
 #back-section([参考文献])[

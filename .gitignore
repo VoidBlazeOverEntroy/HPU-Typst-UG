@@ -10,3 +10,9 @@ __pycache__/
 /.vscode/
 /.idea/
 /local/
+/tests/
+/scripts/
+/AGENTS.md
+/docs/development.md
+/.pytest_cache/
+/.venv/
