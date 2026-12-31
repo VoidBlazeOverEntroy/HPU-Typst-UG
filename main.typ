@@ -1,5 +1,3 @@
-// 本文件是一份可以直接编译的实例。题目、人物字段、样本和书目均为演示内容。
-// 运行 typst compile main.typ 或 python scripts/build.py。
 #import "lib.typ": thesis, three-line-table, long-table, back-section
 
 // 1. 封面与两份表单共用 info.typ。
@@ -10,70 +8,112 @@
   meta,
   style: (blank-pages: true),
   abstract: [
-    同一组数字写进段落、画成折线图或排成表格，读者能从中看出什么？本例用两组各六个数值，演示如何在本科毕业论文中组织图、表、公式与正文。图中的圆点和方块分别标记两组样本。读者可以从图中找到峰值，再查表确认原始数值，最后用算术平均值复核计算结果。
+    本文用一份可直接编译的毕业论文示例介绍 HPU-Typst-UG 的使用方法。读者先修改共享信息，再编排章节、插图和三线表，最后用一份跨页记录表检查编号与引用。每一节都给出可以在源文件里找到的写法，读者可边修改边对照 PDF。
 
-    为了展示表格跨页后的阅读方式，文中把首轮数据按固定规则扩展到六轮。续页重复列名和表号，便于单独阅读。正文还给出了跨章引用、文献标注和附录的写法。全部数值均为构造的教学样本，仅用来说明排版方法。
+    本页由 main.typ 中的 abstract 和 keywords 生成。试着先替换这一段，保存后检查中文摘要页和目录。文中的数值和书目均为教学示例。
   ],
-  keywords: ("论文排版", "折线图", "三线表", "交叉引用"),
+  keywords: ("Typst", "毕业论文", "交叉引用", "跨页表格"),
   abstract-en: [
-    A line chart, a table and an equation offer three ways to read the same set of numbers.
-    This example follows two series of six observations. Readers can locate a peak on the
-    chart, check its value in the table and calculate the mean from the original entries.
-    Circles and squares distinguish the series even in a monochrome printout.
+    This tutorial doubles as a working thesis template. It shows how to edit shared
+    fields, organize chapters and connect a chart, a table and an equation through
+    cross-references. A table spanning two pages demonstrates how column headings
+    and table numbers repeat.
 
-    To illustrate a table that spans two pages, a fixed rule extends the first six pairs
-    of values to six rounds. The next page repeats the table number and column headings.
-    Cross-references connect the discussion to the chart, the data and the equations.
-    All values and bibliography entries are fictional and serve only as examples.
+    Edit abstract-en and keywords-en in main.typ to replace this summary and its
+    keywords. The English title comes from the title-en field in info.typ.
   ],
-  keywords-en: ("thesis layout", "line chart", "table design", "cross-reference"),
+  keywords-en: ("Typst", "thesis template", "cross-references", "tables"),
 )
 
+// 浅灰底区分示例代码和实际输出。只在本示例中使用。
+#show raw.where(block: true): it => block(
+  width: 100%, fill: rgb("#f3f5f7"), inset: (x: 9pt, y: 5pt),
+  above: 6pt, below: 6pt, breakable: false,
+)[
+  #set par(leading: 0.5em, first-line-indent: 0pt)
+  #set text(size: 13pt)
+  #it
+]
+
 // 3. 正文。一级标题自动另起一页，二、三级标题会进入目录。
-= 示例说明
+= 从第一次编译到写出第一章
 
-== 从一个问题开始
+== 打开项目并预览
 
-两条折线中，哪一条最先达到最高点？如果只给出十二个数字，读者需要逐一比较。如果只给出一张图，读者又很难准确抄下每一个值。把图和表排在一起，就能先看变化，再读数值。
+把整个项目解压到工作目录，安装 Typst 后，在 `main.typ` 所在目录打开终端。先运行下面的命令，再打开同目录生成的 `main.pdf`。本例使用 Typst 0.15.1 编译。
 
-本例把这个问题分成三个步骤。每一步都能在下一章找到对应的图表或公式。读者可以直接点击文中的编号，在说明和原始数据之间来回核对。
+```
+typst compile main.typ
+```
 
-+ 看 @fig:samples，找到实线和虚线各自的峰值位置。
-+ 查 @tbl:samples，比较同一个位置上两组样本的差异。
-+ 用 @eq:mean 计算两组的平均值，检查表中的汇总结果。
+写作时改用 `typst watch main.typ`。让终端保持运行，保存文件后查看 PDF 的变化。按 `Ctrl+C` 结束预览。若提示缺少字体，运行 `typst fonts`，对照 `config/fonts.typ` 检查字体名称。
 
-== 样本与记号
+== 改一次信息，核对三份文档
 
-=== 横轴与纵轴
+打开 `info.typ`，在 `meta` 中找到下面三个字段。只改引号中的值，学号保留为字符串，以免开头的零丢失。
 
-横轴 $i$ 是每轮中的采样序号，取值从 1 到 6。纵轴 $x$ 表示该次采样的数值。所有数值均无量纲。两组样本共享同一条横轴，因此可以沿竖直方向读出同一序号下的两个值。
+```typ
+title: "本科毕业论文排版示例",
+author: "示例学生",
+student-id: "000000000000",
+```
 
-=== 图例与线型
+试着把题目改成“我的第一份排版练习”，保存后检查封面。开题报告和中期检查也读取这份信息。请在个人副本中填写真实资料，避免把它们提交到公开仓库。
 
-- A 组使用实线和空心圆点。折线的最高点对应这一组的最大值。
-- B 组使用虚线和实心方块。即使黑白打印，也能通过形状辨认组别。
+== 写摘要和章节
 
-== 如何使用本例
+=== 先替换摘要
 
-在 `main.typ` 中，等号的数量决定标题层级。把光标放在本节标题前，可以看到两个等号。修改标题后重新编译，目录和页眉会随之更新。图、表和公式的标签采用英文短名，移动段落时应把标签和对应对象一起移动。
+在 `main.typ` 的 `thesis.with` 中替换 `abstract` 和 `abstract-en` 方括号内的文字。只有一个关键词时写成 `keywords: ("排版",)`，保留末尾逗号。把 `blank-pages` 改为 `false` 可以关闭前置空白页。
 
-本例还用两条虚构书目演示引文的位置。图表的排版练习见 @sample-guide，记录表的编排练习见 @sample-record。替换为自己的资料时，同步更新书目文件和引文键。
+=== 再试一次标题分级
 
-= 图表与计算
+下方代码对应本页实际的章、节和小节。等号后留一个空格，段落之间空一行。修改章名后，回到目录查看变化。
 
-== 用折线图寻找峰值
+```
+= 从第一次编译到写出第一章
+== 写摘要和章节
+=== 再试一次标题分级
+```
 
-@fig:samples 中的两条折线都在第 4 个位置达到各自的最高点。随后，两组数值都连续下降。仅看两个峰值的位置，无法判断两组的平均值相差多少。
+下一章会用 @fig:samples 和 @tbl:samples 演示同一组数据的两种写法。点击编号可以直接跳转。
+
+= 插图、三线表和公式
+
+== 插入图片并引用
+
+把图片放入 `assets/examples/`。下面的代码生成 @fig:samples，图题位于下方。将 `68%` 改为 `50%`，保存后观察图片宽度的变化。
+
+```typ
+#figure(
+  image("assets/examples/samples.svg", width: 68%),
+  caption: [首轮两组样本的变化],
+) <fig:samples>
+```
 
 // 图题在图下方。标签放在 figure 调用之后。
 #figure(
-  image("assets/examples/samples.svg", width: 84%, alt: "两组样本均在第四次采样达到峰值，A 组为 10，B 组为 8。"),
+  image("assets/examples/samples.svg", width: 68%, alt: "两组样本均在第四次采样达到峰值，A 组为 10，B 组为 8。"),
   caption: [首轮两组样本的变化],
 ) <fig:samples>
 
-== 用三线表核对读数
+正文中写 `@fig:samples` 就能引用这幅图。标签紧跟右括号，移动图片时要一起移动。新增图片时换一个英文标签，避免重名。
 
-@tbl:samples 按图中的采样顺序列出读数。第 3 次采样时，B 组比 A 组高 1。第 4 次采样时，A 组比 B 组高 2。两次采样之间，图中的折线出现交叉。
+== 用三线表呈现图中的数值
+
+用 `three-line-table` 写表格，再套一层 `figure` 添加表题。`columns` 决定列数和相对宽度，`header` 是表头。先看只保留组别和均值的简写。
+
+```typ
+#figure(
+  three-line-table(
+    columns: (1fr, 1fr), header: ([组别], [均值]),
+    [A], [7], [B], [6],
+  ),
+  caption: [两组均值],
+) <tbl:means>
+```
+
+在两列之间补上六列读数，就得到 @tbl:samples。
 
 // 表题在表上方。每行提供与列数相同的单元格。
 #figure(
@@ -86,26 +126,55 @@
   caption: [首轮样本读数与算术平均值],
 ) <tbl:samples>
 
-== 用公式复核均值
+#pagebreak()
+== 写公式并控制编号
 
-设每组含 $n$ 个样本，第 $i$ 个值为 $x_i$。算术平均值按 @eq:mean 计算。
+正文中的 `$x_i$` 显示为 $x_i$。要让公式单独占一行，在两个美元符号内侧各留一个空格。下面的写法给均值公式加上标签，并在下一句引用它。
+
+```typ
+$ overline(x) = 1/n sum_(i=1)^n x_i $ <eq:mean>
+算术平均值按 @eq:mean 计算。
+```
+
+实际排版效果如下。
 
 $ overline(x) = 1/n sum_(i=1)^n x_i $ <eq:mean>
 
-// <-> 让这一行计算不参与公式编号。
+算术平均值按 @eq:mean 计算。把 A 组数据代入时，只想展示计算过程，可以在公式后写 `<->`。下方算式不会占用编号。
+
 $ overline(x)_A = (4 + 7 + 6 + 10 + 8 + 7) / 6 = 7 $ <->
 
-B 组各项之和为 36，除以 6 得到均值 6。因此，A 组的平均值比 B 组高 1。
+== 检查交叉引用
 
-= 跨页记录与复核
+源文件中的标签和引用成对出现。下面三行文字展示了同一段源码和它的输出。把光标放到 PDF 的编号上，可以跳转到相应位置。
 
-== 从首轮读数生成记录
+```typ
+从 @fig:samples 读出峰值，
+在 @tbl:samples 中核对原始数据，
+再用 @eq:mean 计算均值。
+```
 
-以 @tbl:samples 的两行读数为起点，每轮增加 1，依次写出六轮记录。设 $r$ 为轮次，$i$ 为该轮的采样序号。对 A、B 两组分别使用相同的规则。
+从 @fig:samples 读出峰值，在 @tbl:samples 中核对原始数据，再用 @eq:mean 计算均值。
+
++ 在第一幅图前插入一幅新图，给它不同的标签。
++ 重新编译，检查本页和第一章的图片引用是否一同更新。
++ 删除练习用的新图，确认编号恢复。若提示标签不存在，先检查英文拼写、大小写和前缀。
+
+== 引用参考文献
+
+打开 `assets/examples/references.yml`，找到 `sample-guide`。在正文中写 `@sample-guide`，就会得到这样的引文标记 @sample-guide。第二条记录的写法是 `@sample-record`，效果见 @sample-record。
+
+正式写作时，把两条虚构记录替换为实际查阅的资料，同时更新正文中的引用键。文末 `bibliography` 会根据引用生成书目。
+
+= 编排跨页表格
+
+== 让续页重复表头
+
+短表需要外层 `figure`，长表直接调用 `long-table`。下面的 `records` 是由 @tbl:samples 扩展出的 36 行数据。每轮在首轮数值上加 $r-1$，计算规则见 @eq:round。
 
 $ x_(r,i) = x_(1,i) + (r - 1) $ <eq:round>
 
-例如，首轮第 4 个位置的两个值分别为 10 和 8。代入 @eq:round，可得第 6 轮同一位置的两个值为 15 和 13。@tbl:rounds 最后一列记录 A 组减去 B 组的差值。
+在源文件中找到 `..records`。两个点把每行数据依次传给表格。表格末尾的 `<tbl:rounds>` 让正文能引用 @tbl:rounds。翻到下一页，检查表号和列名。
 
 // long-table 已包含 figure。跨页时自动生成续表号、列名和横线。
 #let series-a = (4, 7, 6, 10, 8, 7)
@@ -126,11 +195,23 @@ $ x_(r,i) = x_(1,i) + (r - 1) $ <eq:round>
   ..records,
 ) <tbl:rounds>
 
-== 逐列复核
+== 增加行数并核对续表
 
-选取采样序号为 4 的六行，沿 A 组一列阅读，读数从 10 依次增加到 15。B 组对应的读数从 8 增加到 13。两列在每一轮增加的数值相等，所以这六行的最后一列始终为 2。
+把 `range(36)` 改为 `range(60)`，重新编译。每轮有六行，因此最后一行应当是第 10 轮、第 6 次采样。每张续页都应重复表号和五个列名，目录中的后续页码会自动更新。
 
-再按 @eq:mean 求出最后一轮的平均值。A 组为 12，B 组为 11。两组平均值之差仍然是 1，与首轮的计算结果一致。
+如果表格没有正常分页，检查 `long-table` 外是否又套了 `figure` 或 `box`。移除外层容器，保留表格末尾的标签。
+
+== 导出论文和两份表单
+
+分别打开 `proposal.typ` 和 `midterm.typ`。前者填写 `rationale` 与 `plan`，后者填写 `progress`、`results` 和 `issues`。审批和签名栏留空。按需运行下列命令，每条命令会生成一个同名 PDF。
+
+```
+typst compile main.typ
+typst compile proposal.typ
+typst compile midterm.typ
+```
+
+若已安装 Python 3.11 或更高版本，运行 `python scripts/build.py` 可以一次生成三份 PDF，输出到 `build/`。提交前按附录中的清单再检查一遍。
 
 // 4. 文后内容。书目路径相对于 main.typ，标题由 back-section 统一生成。
 #back-section([参考文献])[
