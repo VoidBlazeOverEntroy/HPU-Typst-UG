@@ -1,0 +1,18 @@
+#let layout-defaults = (
+  paper: "a4",
+  margin: (top: 2.54cm, bottom: 2.54cm, left: 3.17cm, right: 3.17cm),
+  indent: 2em,
+  leading: 0.8em,
+  paragraph-spacing: 0.8em,
+  header-stroke: 0.5pt,
+  blank-pages: true,
+  chapter-break: true,
+  outline-depth: 3,
+  figure-caption-position: bottom,
+  table-caption-position: top,
+  form-margin: (left: 25mm, right: 20mm, y: 20mm),
+  proposal-leading: 11.1pt,
+  midterm-leading: 9pt,
+  proposal-title-gap: auto,
+  midterm-title-gap: auto,
+)

@@ -1,0 +1,12 @@
+# 仅用于演示引文与书目排版。两条记录均为虚构。
+sample-guide:
+  type: book
+  title: "图表编排练习册（虚构示例）"
+  publisher: "示例出版社"
+  date: 2000
+
+sample-record:
+  type: report
+  title: "等间隔取样记录表（虚构示例）"
+  publisher: "示例资料室"
+  date: 2001

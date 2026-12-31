@@ -1,151 +1,41 @@
-# 河南理工大学本科毕业论文 Typst 模板
+# 河南理工大学本科毕业设计（论文）Typst 模板
 
-[![Typst](https://img.shields.io/badge/Typst-0.11.0+-239DAD?logo=typst)](https://typst.app/)
-[![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
+HPU-Typst-UG 是河南理工大学本科毕业设计（论文）的非官方 Typst 模板。先在 [info.typ](info.typ) 统一填写基本信息。三个入口可独立编译。
 
-基于 [Typst](https://typst.app/) 排版系统的**河南理工大学本科毕业论文**非官方模板。严格遵循学校论文格式要求（A4 纸张、宋体正文、黑体标题、三线表规范），提供从封面、中英文摘要、目录、正文到参考文献的完整论文排版方案。
+| 文档 | 入口 | 一键构建后的文件 |
+| --- | --- | --- |
+| 毕业论文 | [main.typ](main.typ) | `build/main.pdf` |
+| 开题报告 | [proposal.typ](proposal.typ) | `build/proposal.pdf` |
+| 中期检查 | [midterm.typ](midterm.typ) | `build/midterm.pdf` |
 
-Typst 是 LaTeX 的现代替代品——编译速度更快、语法更简洁、错误提示更友好。本模板封装了河南理工大学论文排版的各项规范细节，让你专注于内容写作，无需操心格式调整。
+论文实例包含封面、双语摘要、目录、图表、公式、引用、参考文献、致谢和附录。示例中的人物字段、数据与书目均为虚构。
 
-## 功能特性
+## 快速开始
 
-- **自动编号**：章节、图表、公式按章节自动编号（如 "图 2-1"、"表 3-1"、"(4-1)"）
-- **交叉引用**：使用 `@label` 语法引用图表公式，编号自动同步
-- **三线表**：内置三线表排版函数，符合学术论文规范
-- **页眉页脚**：奇数页显示章标题，偶数页显示学校名称
-- **目录生成**：自动生成三级目录
-- **中英文摘要**：支持中英文摘要页
+在项目根目录运行以下命令。已在 Windows 上用 Typst 0.15.1 验证，默认字体为宋体、黑体、Times New Roman 和 Consolas。依赖随模板提供。
 
-## 文件结构
-
-```
-├── main.typ                    # 主文档入口
-├── images/                     # 图片资源
-│   ├── logo.png
-│   ├── architecture.png
-│   ├── layout.png
-│   ├── speed.png
-│   └── accuracy.png
-├── assets/
-│   └── 校徽.svg
-└── utilities/
-    ├── three-line-table.typ    # 三线表函数
-    ├── heading.typ             # 标题样式参考（已内联到 main.typ）
-    ├── pageandpagenum.typ      # 页面设置函数（已内联到 main.typ）
-    └── pageheaderfooter.typ    # 页眉页脚函数（已内联到 main.typ）
-```
-
-## 使用方法
-
-### 环境要求
-
-- [Typst](https://typst.app/) ≥ 0.11.0
-
-### 编译
-
-```bash
+```powershell
 typst compile main.typ
+typst compile proposal.typ
+typst compile midterm.typ
 ```
 
-或使用 Typst CLI watch 模式实时预览：
+每条命令在当前目录生成同名 PDF。连续预览可用 `typst watch main.typ`。要一次更新 `build/` 中的三份 PDF，使用 `python scripts/build.py`，需要 Python 3.11 或更高版本。
 
-```bash
-typst watch main.typ
-```
+1. 建议保留一份原始模板，在单独的工作副本中修改 `main.typ`。
+2. 修改 `info.typ` 的 `meta` 中引号里的字段值。保留英文变量名、参数名和键名。
+3. 在 `thesis.with` 中替换中英文摘要和关键词。连续阅读时可设置 `blank-pages: false`。
+4. 从第一个 `=` 开始替换正文。图、表和公式可参考第 2 章，跨页表可参考第 3 章。
+5. 换掉 [示例书目](assets/examples/references.yml) 和正文引文，完成后复核 PDF。
 
-### 依赖包
+## 按需求查找
 
-模板自动安装以下依赖包（无需手动安装）：
+| 需求 | 位置 |
+| --- | --- |
+| 查看公共接口与写作示例 | [使用指南](docs/usage.md) · [lib.typ](lib.typ) |
+| 修改字体、间距、页码及图题位置 | [配置说明](docs/configuration.md) |
+| 单独生成开题报告或中期检查 | [表单调用示例](docs/usage.md#独立表单) |
+| 运行回归测试、生成压缩包、建立新版本目录 | [开发与发布](docs/development.md) |
+| 查看版本变化 | [更新日志](CHANGELOG.md) |
 
-| 包名 | 版本 | 用途 |
-|------|------|------|
-| `i-figured` | 0.2.4 | 图表公式章节顺序编号 |
-| `zh-format` | 0.1.0 | 中文排版格式化 |
-
-## 使用说明
-
-### 添加新章节
-
-```typst
-= 章标题      // 一级标题（章）
-== 节标题     // 二级标题（节）
-=== 小节标题  // 三级标题（小节）
-```
-
-### 插入图片
-
-```typst
-#figure(
-  align(center, image("images/example.png", width: 70%)),
-  supplement: "图",
-  caption: [图片说明],
-) <fig:example>
-
-引用：@fig:example
-```
-
-### 插入三线表
-
-```typst
-#import "utilities/three-line-table.typ": three-line-table
-
-#figure(
-  align(center,
-    three-line-table(
-      columns: (auto, auto, auto),
-      header: ([列1], [列2], [列3]),
-      [数据1], [数据2], [数据3],
-    )
-  ),
-  supplement: "表",
-  caption: [表格说明],
-) <tbl:example>
-
-引用：@tbl:example
-```
-
-### 插入公式
-
-```typst
-// 编号公式
-$ x = (-b plus.minus sqrt(b^2 - 4 a c)) / (2 a) $ <quadratic>
-引用：@eqt:quadratic
-
-// 不编号公式
-$ A = mat(1, 2; 3, 4) $ <->
-```
-
-### 引用规则
-
-| 类型 | 标签前缀 | 引用语法 | 示例 |
-|------|----------|----------|------|
-| 图片 | `fig:` | `@fig:label` | `@fig:architecture` |
-| 表格 | `tbl:` | `@tbl:label` | `@tbl:compare` |
-| 公式 | `eqt:` | `@eqt:label` | `@eqt:quadratic` |
-
-> **注意**：公式标签不要加 `eqt:` 前缀（如 `<quadratic>` 而非 `<eqt:quadratic>`），`i-figured` 会自动添加前缀。
-
-### 不编号的公式
-
-使用 `<->` 标签标记不编号的公式：
-
-```typst
-$ A = mat(delim: "[", 1, 2, 3; 4, 5, 6; 7, 8, 9) $ <->
-```
-
-## 页面设置
-
-| 参数 | 值 |
-|------|-----|
-| 纸张 | A4 |
-| 上边距 | 2.54cm |
-| 下边距 | 2.54cm |
-| 左边距 | 3.17cm |
-| 右边距 | 3.17cm |
-| 正文字体 | 宋体（SimSun）12pt |
-| 标题字体 | 黑体（SimHei） |
-| 英文字体 | Times New Roman |
-
-## 许可证
-
-MIT License
+本项目提供排版示例，正式提交前请按所在学院的最新要求核对样式。代码沿用 [MIT 许可](LICENSE)，本地依赖保留[原许可](vendor/cuti-0.4.0/LICENSE)。校名与校徽图形仅作为校方标识使用，代码许可不涵盖这些标识。

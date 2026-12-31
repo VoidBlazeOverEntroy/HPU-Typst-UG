@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 360" width="710" height="360">
+  <title>样本 A 与样本 B 的六个演示值</title>
+  <desc>A 组数据为 4、7、6、10、8、7。B 组数据为 5、5、7、8、6、5。</desc>
+  <g font-family="Times New Roman" font-size="21" fill="#1b2432">
+    <g stroke="#c4cbd4" stroke-width="1">
+      <path d="M60 268H682"/>
+      <path d="M60 226H682"/>
+      <path d="M60 184H682"/>
+      <path d="M60 142H682"/>
+      <path d="M60 100H682"/>
+      <path d="M60 58H682"/>
+    </g>
+    <path stroke="#263544" fill="none" stroke-width="1.6" d="M60 51V310H685"/>
+    <g text-anchor="end">
+      <text x="48" y="317">0</text>
+      <text x="48" y="275">2</text>
+      <text x="48" y="233">4</text>
+      <text x="48" y="191">6</text>
+      <text x="48" y="149">8</text>
+      <text x="48" y="107">10</text>
+      <text x="48" y="65">12</text>
+    </g>
+    <g text-anchor="middle">
+      <text x="91" y="339">1</text>
+      <text x="203" y="339">2</text>
+      <text x="315" y="339">3</text>
+      <text x="427" y="339">4</text>
+      <text x="539" y="339">5</text>
+      <text x="651" y="339">6</text>
+    </g>
+    <text x="33" y="28" font-style="italic">x</text>
+    <text x="697" y="340" font-style="italic">i</text>
+    <g stroke="#12598b" stroke-width="3.2" fill="white">
+      <path fill="none" d="M444 24H494 M91 226L203 163L315 184L427 100L539 142L651 163"/>
+      <circle cx="469" cy="24" r="5.8"/>
+      <circle cx="91" cy="226" r="5.8"/>
+      <circle cx="203" cy="163" r="5.8"/>
+      <circle cx="315" cy="184" r="5.8"/>
+      <circle cx="427" cy="100" r="5.8"/>
+      <circle cx="539" cy="142" r="5.8"/>
+      <circle cx="651" cy="163" r="5.8"/>
+    </g>
+    <g stroke="#a94a1e" stroke-width="3" fill="#a94a1e">
+      <path stroke-dasharray="10 6" fill="none" d="M562 24H612 M91 205L203 205L315 163L427 142L539 184L651 205"/>
+      <rect x="582" y="19" width="10" height="10"/>
+      <rect x="86" y="200" width="10" height="10"/>
+      <rect x="198" y="200" width="10" height="10"/>
+      <rect x="310" y="158" width="10" height="10"/>
+      <rect x="422" y="137" width="10" height="10"/>
+      <rect x="534" y="179" width="10" height="10"/>
+      <rect x="646" y="200" width="10" height="10"/>
+    </g>
+    <text x="505" y="31">A</text>
+    <text x="623" y="31">B</text>
+  </g>
+</svg>
