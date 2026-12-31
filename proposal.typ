@@ -4,7 +4,20 @@
 
 #proposal(
   meta,
+  // 题目来源（支持多选）
+  // research  科研课题
+  // practice  社会生产实际
+  // teaching  教学实践（含实验）
+  // other     其它
   sources: ("teaching",),
+
+
+  // 预期成果（支持多选）
+  // design    毕业设计
+  // thesis    毕业论文
+  // hardware  硬件
+  // software  软件
+  // drawings  图纸
   outcomes: ("thesis",),
   rationale: [
     本例拟用两组虚构的采样数据，演示如何把图、表和计算过程放在同一份文档中。读者可以先从折线图辨认峰值，再用表格核对读数。
