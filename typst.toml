@@ -1,6 +1,6 @@
 [package]
 name = "hpu-thesis"
-version = "1.0.0"
+version = "1.0.1"
 entrypoint = "lib.typ"
 description = "河南理工大学本科毕业设计（论文）、开题报告与中期检查 Typst 模板"
 license = "MIT"

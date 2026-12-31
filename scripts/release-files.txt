@@ -1,5 +1,6 @@
 # Reviewed release paths. Example and asset paths include SHA-256 (text normalized to LF).
 .gitignore
+AGENTS.md
 CHANGELOG.md
 LICENSE
 README.md

@@ -1,6 +1,6 @@
 # 河南理工大学本科毕业设计（论文）Typst 模板
 
-HPU-Typst-UG 是河南理工大学本科毕业设计（论文）的非官方 Typst 模板。先在 [info.typ](info.typ) 统一填写基本信息。三个入口可独立编译。
+HPU-Typst-UG 是河南理工大学本科毕业设计（论文）的非官方 Typst 模板。当前版本为 [v1.0.1](https://github.com/VoidBlazeOverEntroy/HPU-Typst-UG/releases/tag/v1.0.1)。下载发行版 ZIP 后，打开 `build/main.pdf` 即可阅读教程。先在 [info.typ](info.typ) 统一填写基本信息。三个入口可独立编译。
 
 | 文档 | 入口 | 一键构建后的文件 |
 | --- | --- | --- |
